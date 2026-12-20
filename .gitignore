@@ -1,0 +1,20 @@
+# Local event data and recovery files
+data/
+state.json
+state.bak
+*.tmp
+*.log
+.env
+.env.*
+# Go builds and test reports
+*.exe
+*.test
+coverage.out
+coverage.html
+/christmas-gift-roulette
+# Local OS files
+.DS_Store
+Thumbs.db
+
+# Windows metadata
+*:Zone.Identifier

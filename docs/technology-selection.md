@@ -72,13 +72,13 @@ go test -cover ./...
 以下はプロジェクト直下にmainパッケージを置く場合の例。配置は[基本設計](system-design.md)を参照。
 
 ```bash
-go run .
+go run . -data ./data -init  # 初回のみ。次からは -init を外す
 # 開発サーバーを終了した後、Windows用にビルドする
 GOOS=windows GOARCH=amd64 go build -o roulette.exe .
 ```
 
 1. 本番ではWindows上の書き込み可能なフォルダに実行ファイルを置く。更新するJSONは埋め込み対象から外し、静的ファイルとして配信しない。
-2. 幹事が `roulette.exe` をダブルクリックする。Goサーバーはループバックアドレスだけで待ち受ける。
+2. 初回は `first-start.cmd`、次回からは `roulette.exe` を起動する。Goサーバーはループバックアドレスだけで待ち受ける。
 3. ChromeまたはEdgeで指定のローカルURLを開き、F11で投影する。動作中はサーバーのコンソールを閉じない。会場でBashやWSL2を起動する手順は不要。
 4. **ブラウザの自動起動は任意**とする。必須機能、復旧試験、資料整備を優先し、手動起動の手順を残す。
 
